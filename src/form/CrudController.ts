@@ -267,28 +267,6 @@ async function fetchList<T>(ctx: string, token: string, modelId: number
 
 // ==================== CRUD Operations ====================
 /**
- * Fetch list – updates iwsStore.
- */
-async function fetchAndUpdateStore<T>(ctx: string, token: string, modelId: number): Promise<void> {
-  const url = buildUrl(ctx);
-  console.warn(`Fetching!!!!!!`, url);
-  try {
-    const data = await fetchWithAuth<T[]>(url, token);
-    console.warn(`Expected array for modelId ${modelId}, got`, data);
-    if (Array.isArray(data)) {
-      iwsStore.put(modelId, data as IWSModel[]);
-    } else {
-      console.warn(`Expected array for modelId ${modelId}, got`, data);
-    }
-  } catch (error) {
-    console.error(`Failed to fetch ${ctx}`, error);
-    if (JSON.stringify(error).includes('401')) {
-      console.warn('Session expired – redirect to login');
-    }
-  }
-}
-
-/**
  * Fetch single record or first item of an array.
  */
 async function getSingle<T>(ctx: string, token: string): Promise<T|undefined> {
@@ -321,6 +299,27 @@ async function fetchSingle<T>(ctx: string, token: string,
   }
 }
 
+/**
+ * Fetch list – updates iwsStore.
+ */
+async function fetchAndUpdateStore<T>(ctx: string, token: string, modelId: number): Promise<void> {
+  const url = buildUrl(ctx);
+  console.warn(`Fetching!!!!!!`, url);
+  try {
+    const data = await fetchWithAuth<T[]>(url, token);
+    console.warn(`Expected array for modelId ${modelId}, got`, data);
+    if (Array.isArray(data)) {
+      iwsStore.put(modelId, data as IWSModel[]);
+    } else {
+      console.warn(`Expected array for modelId ${modelId}, got`, data);
+    }
+  } catch (error) {
+    console.error(`Failed to fetch ${ctx}`, error);
+    if (JSON.stringify(error).includes('401')) {
+      console.warn('Session expired – redirect to login');
+    }
+  }
+}
 /**
  * Fetch list and set current to first item.
  */
@@ -568,7 +567,6 @@ export const Get3 = fetchListAndSetCurrent;
 export const Add = createRecord;
 export const AddList = createRecords
 export const Edit = updateRecord;
-//export const EditT = updateRecordT;
 export const EditRow = editRow;
 export const COPY = copyRecord;
 export const GET4 = getSingle;

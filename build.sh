@@ -29,7 +29,7 @@ npx vite build
 
 # ---- Build Docker image ----
 echo "▶ Building Docker image..."
-docker buildx build \
+docker buildx build --no-cache\
   --platform "linux/${PLATFORM}" \
   -f Dockerfile.prod \
   -t "bateka/iws-ui:${VERSION}-${PLATFORM}" \

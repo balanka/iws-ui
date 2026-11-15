@@ -90,6 +90,9 @@ const useTransactionForm = <
   const zIndex = 99999
   const EXPORT_FILE_EXTENSION = 'xlsx'
 
+  const currentRef = useRef<T>(current)
+  useEffect(() => { currentRef.current = current }, [current])
+
   // ── 2. Reactive read of fmodule (replaces local state + subscription) ──
   const snapshot = useSyncExternalStore(
     iwsStore.subscribeSimple,
@@ -128,6 +131,23 @@ const useTransactionForm = <
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, company, current_.modelid, fmodule_ctx, module_ctx, fmodule_modelid, module_modelid])
 
+  /**
+   * A line is "blank" if its key field is empty and it was never persisted.
+   * Deleted lines (transid = -2) are excluded — they must reach the server.
+   */
+  const isBlankLine = (l: any): boolean => {
+    if (String(l?.transid) === '-2') return false           // deleted — keep
+    const blankArticle = isEmpty(l?.article)
+    const blankAccount = isEmpty(l?.account) && isEmpty(l?.oaccount)
+    return blankArticle && blankAccount
+  }
+
+  const stripBlankLines = <T extends { lines?: any[] }>(tx: T): T => {
+    if (!Array.isArray(tx?.lines)) return tx
+    const lines = tx.lines.filter((l) => !isBlankLine(l))
+    return { ...tx, lines }
+  }
+
   const buildPostCall = (
     ids: bigint[],
     current: T,
@@ -157,8 +177,8 @@ const useTransactionForm = <
 
   const submitAdd = (event: any) => {
     event.preventDefault()
-    const row = { ...current, modelid: model, company }
-
+    const latest = currentRef.current
+    const row = stripBlankLines({ ...latest, modelid: model, company })
     Add(modifyUrl, token, row, rowData, setRowData, setCurrent)
   }
 
@@ -183,6 +203,8 @@ const useTransactionForm = <
    * This guarantees at most one blank line per form.
    */
   const addLine = (line: L, setCurrentFn: Dispatch<SetStateAction<T>>) => {
+    console.log('addLine', line)
+    console.log('currentRef', currentRef.current)
     setCurrentFn((prevCurrent: T) => {
       if (!prevCurrent) return prevCurrent
 
@@ -209,6 +231,7 @@ const useTransactionForm = <
         dx.lines = existingLines
         setCurrentLine({ ...merged })
         syncRowData(dx)
+        console.log('currentRefX', currentRef.current)
         return dx
       }
 
@@ -232,35 +255,21 @@ const useTransactionForm = <
   }
 
   const onNewLine = () => addLine(initialLine, setCurrent)
-
-  // const onRemoveSelectedLine = (
-  //   event: any,
-  //   current: T,
-  //   setCurrent: Dispatch<SetStateAction<T>>
-  // ) => {
-  //   event.preventDefault()
-  //   const dx: T = { ...current }
-  //   if (!Object.prototype.hasOwnProperty.call(dx, 'lines')) dx['lines'] = []
-  //   const idx = dx?.lines?.findIndex((obj: ILine) => String(obj?.id) === String(currentLine?.id))
-  //   if (idx >= 0) dx.lines[idx] = { ...currentLine, transid: BigInt(-2) }
-  //   gridApi?.applyTransaction({ remove: [currentLine] })
-  //   setCurrent(dx)
-  //   // ← no gridApi call; React re-renders the grid from dx.lines
-  // }
-
   const callSubmitEdit = async (
     event: any,
     modifyUrl: string,
     token: string,
-    current: T,
+    //current: T,
     setCurrent: Dispatch<SetStateAction<T>>,
     data: T[],
     submitAdd: (arg: any) => void
   ) => {
     event.preventDefault()
+    const latest = currentRef.current
+    const row = stripBlankLines({ ...latest})
     try {
-      if (BigInt(current?.id ?? 0) > 0n) {
-        const updated = await Edit(modifyUrl, token, current)
+      if (BigInt(row?.id ?? 0) > 0n) {
+        const updated = await Edit(modifyUrl, token, row)
         if (!updated) return
         const index = data.findIndex(
           (obj: T) => String(obj?.id) === String(updated?.id)
@@ -280,7 +289,7 @@ const useTransactionForm = <
   }
 
   const submitEdit = (event: any) =>
-    callSubmitEdit(event, modifyUrl, token, current, setCurrent, rowData, submitAdd)
+    callSubmitEdit(event, modifyUrl, token, setCurrent, rowData, submitAdd)
 
   const callSubmitCancel = async (
     event: any,
@@ -321,12 +330,6 @@ const useTransactionForm = <
     return dx
   }
 
-  // const onRemoveSelectedLine = (event: any, current: T, setCurrent: Dispatch<SetStateAction<T>>) => {
-  //   event.preventDefault()
-  //   const dx = buildRemovedLine(current, currentLine)
-  //   gridApi?.applyTransaction({ remove: [currentLine] })
-  //   setCurrent(dx)
-  // }
   const onDeleteLine = async (event: any) => {
     event.preventDefault()
     const dx = buildRemovedLine(current, currentLine)
