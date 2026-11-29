@@ -52,7 +52,7 @@ const Journal = () => {
     return {
       ...d
       , ...initJournal
-      , id:d?.id, oid:d?.oid, account:d?.account, oaccount:d?.oaccount, transdate:d?.transdate?.toString()
+      , id:d?.id, transid:d?.transid, oid:d?.oid, account:d?.account, oaccount:d?.oaccount, transdate:d?.transdate?.toString()
       , side:d?.side, text:d?.text, period:`${d?.period}`, month:`${d?.month}`, year:`${d?.year}`
       , amount: d?.amount?.toFixed(2)
       , idebit: d?.idebit?.toFixed(2)
@@ -61,6 +61,7 @@ const Journal = () => {
       , credit: d?.credit?.toFixed(2)
       , bdebit: totalx_debit> totalx_credit?balance:''
       , bcredit: totalx_credit>totalx_debit?balance:''
+      , modelid: d?.modelid
         //, balance: balance
     }
   }
@@ -124,7 +125,7 @@ const Journal = () => {
     , credit: Number(0.0.toFixed(2))
     , bdebit: Number(0.0.toFixed(2))
     , bcredit: Number(0.0.toFixed(2))
-    ,  modelid: modelidx, period:0, currency: currencyx, company: companyx
+    , modelid: modelidx, period:0, currency: currencyx, company: companyx
   }
 
   const totalPac = (rowData: IJournal[]):IJournal => {
@@ -135,7 +136,7 @@ const Journal = () => {
     const currencyx = rowData.reduce((_, currentData: IJournal) => currentData?.currency, '')
 
     return { ...rowData[0]
-      , id: BigInt(-1), oid:'', account: 'Total', oaccount: ''
+      , id: BigInt(0),  transid:BigInt(0), oid:'', account: 'Total', oaccount: ''
       , idebit: Number(idebit.toFixed(2))
       , icredit: Number(icredit.toFixed(2))
       , debit: Number(debit.toFixed(2))
@@ -183,7 +184,7 @@ const Journal = () => {
   //   console.log('Selected rows updated:', selectedData);
   // };
   const buildTotal = (data:IJournal[]):void =>{
-    let d= [...data]
+    let d = [...data]
     if (current.toPeriod == undefined || current.toPeriod == -1) {
       d.splice(0, d.length)
       d.push(totalPac0)

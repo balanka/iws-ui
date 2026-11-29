@@ -7,6 +7,7 @@ import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-quartz.css";
 import {RowSelectedEvent, SelectionChangedEvent, GridOptions} from "ag-grid-community";
 import { AgGridReact } from 'ag-grid-react'
+//import FilterListSharpIcon from '@mui/icons-material/FilterListSharp';
 import React, {FC} from 'react'
 import {
   IAccount, IArticle, IAsset,
@@ -65,8 +66,11 @@ const  myTheme = themeQuartz.withParams({
 
     /* Changes the hover color of the row*/
     rowHoverColor: 'rgb(216, 226, 255)',
-    dataFontSize:12,
-    //fontSize: 10,
+    //dataFontSize:12,
+    fontSize: 10,
+  // Or only adjust data cell font size (more precise)
+  // If you also want to keep headers smaller, you can set it separately
+   headerFontSize: 10,
 });
 const getGridOptionsL= ( columnDefs:ColDef[], defaultColDef:DefaultColDefType, onRowSelected:(event:RowSelectedEvent) =>void
                          , data?:any, pagination?:boolean ) =>
@@ -142,12 +146,13 @@ type DefaultColDefType = {
     editable: boolean,
     floatingFilter: boolean,
     filter: boolean,
+    suppressHeaderFilterButton?:boolean
 }
 export const defaultColDefX:DefaultColDefType = {
     resizable: true,
     editable: false,
     floatingFilter: false,
-    filter:false,
+    filter:false
     //sideBar: true,
     //filter: "agTextColumnFilter",
 }
@@ -293,7 +298,14 @@ export const RightGrid: FC<Props<IUserRight>> = ({ columnDefs, defaultColDef, on
 export const JournalGrid: FC<Props<IJournal2>> = ({ columnDefs, defaultColDef, onRowSelected, gridOptions, rowData }:Props<IJournal2>)=> {
   // @ts-expect-error -- legacy, see TODO
   const gridOptions_ = {...(gridOptions ?? getGridOptions(columnDefs, defaultColDef ?? defaultColDefX, onRowSelected))
-    , paginationPageSize: 20, paginationPageSizeSelector: [30, 50, 80]}
+    , paginationPageSize: 20, paginationPageSizeSelector: [30, 50, 80]
+    // , icons: {
+    //   // 'filter' is the icon name for the filter button
+    //   filter: <FilterListSharpIcon fontSize="small" />
+    //   // filter: '<span class="my-custom-filter-icon">🔍</span>',
+    // }
+
+  }
   return (<AgGridReact
     theme={pacTheme}
     onRowSelected={onRowSelected}
@@ -366,20 +378,7 @@ export const TransactionGrid: FC<Props<ITransaction | IFinancials>> = ({
     animateRows={false}
   />
 )
-// export const TransactionGrid: FC<Props<ITransaction | IFinancials>> = ({
-//                                                                          columnDefs, defaultColDef, onRowSelected, gridOptions, rowData,
-//                                                                        }: Props<ITransaction | IFinancials>) => (
-//   <AgGridReact
-//     theme={myTheme}
-//     columnDefs={columnDefs}
-//     rowData={rowData}
-//     onRowSelected={onRowSelected}
-//     getRowId={(params) => String(params.data.id)}
-//     // @ts-expect-error -- legacy, see TODO
-//     gridOptions={gridOptions ?? getGridOptions(columnDefs, defaultColDef ?? defaultColDefX, onRowSelected)}
-//     animateRows={false}
-//   />
-// )
+
 export const LineTFinancialsGrid: FC<Props<ILineFinancials>> = ({ columnDefs, defaultColDef, onRowSelected, onCellValueChanged, gridOptions
                                                              , rowData, onGridReady, pagination}:Props<ILineFinancials>)=>{
 
