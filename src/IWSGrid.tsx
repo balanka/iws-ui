@@ -1,18 +1,18 @@
 import {
   AllCommunityModule, CellValueChangedEvent,
   ClientSideRowModelModule, ColDef, GetRowIdParams, GridReadyEvent,
-  ModuleRegistry, RowApiModule, SelectionChangedEvent, themeQuartz,
+  ModuleRegistry, RowApiModule, themeQuartz,
 } from "ag-grid-community";
 import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-quartz.css";
-import {RowSelectedEvent, GridOptions} from "ag-grid-community";
+import {RowSelectedEvent, SelectionChangedEvent, GridOptions} from "ag-grid-community";
 import { AgGridReact } from 'ag-grid-react'
 import React, {FC} from 'react'
 import {
   IAccount, IArticle, IAsset,
   IBankAccount, IBankStatement,
   ICustomer, IEmployee,
-  IFinancials, IJournal,
+  IFinancials, IJournal2,
   ILineFinancials, ILineTransaction,
   IMasterfile, InventoryJournal, IPeriodicAccountBalance2, IRole,
   IStock, IStore, ISupplier,
@@ -290,13 +290,14 @@ export const RightGrid: FC<Props<IUserRight>> = ({ columnDefs, defaultColDef, on
    resetRowDataOnUpdate = {true}
    />)
  }
-export const JournalGrid: FC<Props<IJournal>> = ({ columnDefs, defaultColDef, onRowSelected, gridOptions, rowData }:Props<IJournal>)=> {
+export const JournalGrid: FC<Props<IJournal2>> = ({ columnDefs, defaultColDef, onRowSelected, gridOptions, rowData }:Props<IJournal2>)=> {
   // @ts-expect-error -- legacy, see TODO
   const gridOptions_ = {...(gridOptions ?? getGridOptions(columnDefs, defaultColDef ?? defaultColDefX, onRowSelected))
     , paginationPageSize: 20, paginationPageSizeSelector: [30, 50, 80]}
   return (<AgGridReact
     theme={pacTheme}
     onRowSelected={onRowSelected}
+    rowSelection="multiple"
     // @ts-expect-error -- legacy, see TODO
     gridOptions={gridOptions_}
     rowData={rowData}
@@ -350,13 +351,15 @@ export const BankStatementGrid: FC<Props<IBankStatement>> = ({ columnDefs, defau
   />
 )
 export const TransactionGrid: FC<Props<ITransaction | IFinancials>> = ({
-                                                                         columnDefs, defaultColDef, onRowSelected, gridOptions, rowData,
+                                                                         columnDefs, defaultColDef, onRowSelected
+                                                                         , onSelectionChanged, gridOptions, rowData,
                                                                        }: Props<ITransaction | IFinancials>) => (
   <AgGridReact
     theme={myTheme}
     columnDefs={columnDefs}
     rowData={rowData}
     onRowSelected={onRowSelected}
+    onSelectionChanged={onSelectionChanged}
     getRowId={(params) => String(params.data.id)}
     // @ts-expect-error -- legacy, see TODO
     gridOptions={gridOptions ?? getGridOptions(columnDefs, defaultColDef ?? defaultColDefX, onRowSelected)}

@@ -3,7 +3,7 @@ import {
   IAddress,
   IArticle, IAsset, IBankAccount, IBankStatement, IBusinespartner, ICompany,
   ICustomer,
-  IEmployee, IFinancials, IFmodule, ILineFinancials, ILineTransaction, ILoggingContext,
+  IEmployee, IFinancials, IFmodule, ILine, ILineTransaction, ILoggingContext,
   IMasterfile,
   IMasterfile2, IContact, IProfile, IRole,
   IStore,
@@ -14,7 +14,7 @@ import {type i18n, TFunction} from "i18next";
 import React, {CSSProperties, Dispatch, ReactNode, SetStateAction} from "react";
 import {ColDef, GridApi, GridOptions, GridReadyEvent} from "ag-grid-community";
 // @ts-expect-error -- legacy, see TODO
-import type {RowSelectedEvent} from "ag-grid-community/dist/types/src/events";
+import type {RowSelectedEvent, SelectionChangedEvent} from "ag-grid-community/dist/types/src/events";
 import {NavigateFunction} from "react-router-dom";
 import './i18n.tsx'
 import I18n from "./i18n.tsx";
@@ -263,9 +263,6 @@ export interface StoreProps {
      height: number
    }
 
-export type ILine = ILineTransaction|ILineFinancials
-
-
 export interface TransactionDetailsTabProps<T extends ITransaction, L extends ILineTransaction> {
   collapseTable: boolean;
   transaction: T;
@@ -419,7 +416,8 @@ export interface UseTransactionFormResult<T extends IWSTransaction<L>, L extends
   , initAdd:()=>void
   , reload:()=>void
   , submitEdit: (event: any) => void
-  , onRowSelected: (event: RowSelectedEvent) => void
+  //, onRowSelected: (event: RowSelectedEvent) => void
+  , onSelectionChanged: (event: SelectionChangedEvent<IFinancials|ITransaction>) =>void
   , onNewLine:()=>void
   , copyFromTransaction:T[]
   , setCopyFromTransaction:Dispatch<SetStateAction<T[]>>

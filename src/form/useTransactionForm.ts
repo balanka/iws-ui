@@ -14,15 +14,14 @@ import {
 import 'ag-grid-community/styles/ag-grid.css'
 import 'ag-grid-community/styles/ag-theme-quartz.css'
 // @ts-expect-error -- legacy, see TODO
-import type { RowSelectedEvent } from 'ag-grid-community/dist/types/src/events'
-import { Add, COPY, Edit, EditRow, Get, Get2 } from './CrudController.ts'
+import type { RowSelectedEvent, SelectionChangedEvent } from 'ag-grid-community/dist/types/src/events'
+import {Add, COPY, Edit, EditRow, fetchListAndSynchRowData, Get} from './CrudController.ts'
 import { MASTERFILE } from './Menu.tsx'
 import iwsStore from '../utils/Store.tsx'
 import { formEnum } from '../utils/FormEnum.tsx'
-import { IFmodule, IModule, IWSTransaction} from '../Models.ts'
-import { ILine, SaveProps, UseTransactionFormResult } from '../Props.ts'
+import {ILine, IFmodule, IModule, IWSTransaction} from '../Models.ts'
+import { SaveProps, UseTransactionFormResult } from '../Props.ts'
 import useForm from './useForm.ts'
-import { isArrayAndNotEmpty } from '../utils/Utils.ts'
 import { TFunction } from 'i18next'
 import { templateNames } from '../utils/XlsUtils.ts'
 
@@ -72,7 +71,7 @@ const useTransactionForm = <
 
   const [, setDisable] = useState(true)
   const [current, setCurrent] = useState<T>(current_)
-  const [rows] = useState<bigint[]>([])
+  const [rows, setRows] = useState<bigint[]>([])
   const [copyFromTransaction, setCopyFromTransaction] = useState<T[]>([])
   const [isFetching, setIsFetching] = useState(false)
   const [gridApi, setGridApi] = useState<GridApi>()
@@ -150,22 +149,27 @@ const useTransactionForm = <
 
   const buildPostCall = (
     ids: bigint[],
-    current: T,
+    current: IWSTransaction<ILine>,
     modifyUrl: string,
     token: string,
-    setCurrent: Dispatch<SetStateAction<T>>
+    setCurrent: Dispatch<SetStateAction<IWSTransaction<ILine>>>
   ) => {
-    const idsToUse = ids?.length > 0 ? ids : [current?.id]
-    const url_ = `${modifyUrl}/post/${idsToUse.join(',')}/${current?.modelid}/${current?.company}`
-    Get2(url_, token, setCurrent)
+    if (!current) return
+    const idsToUse = ids?.length > 0 ? ids.join('*') : [current?.id]
+    console.log('idsToUse', idsToUse)
+    const url_ = `${modifyUrl}/post/${idsToUse}/${current?.modelid}/${current?.company}`
+    console.log('url_', url_)
+    fetchListAndSynchRowData<IWSTransaction<ILine>>(url_, token
+      , setCurrent as Dispatch<SetStateAction<IWSTransaction<ILine>>>
+      , setRowData as  Dispatch<SetStateAction<IWSTransaction<ILine>[]>>)
   }
 
   const callSubmitPost = (
     event: any,
     modifyUrl: string,
     token: string,
-    current: T,
-    setCurrent: Dispatch<SetStateAction<T>>,
+    current: IWSTransaction<ILine>,
+    setCurrent: Dispatch<SetStateAction<IWSTransaction<ILine>>>,
     rows: bigint[]
   ) => {
     event.preventDefault()
@@ -173,7 +177,8 @@ const useTransactionForm = <
   }
 
   const submitPost = (event: any) =>
-    callSubmitPost(event, module_?.ctx ?? modifyUrl, token, current, setCurrent, rows)
+    callSubmitPost(event, module_?.ctx ?? modifyUrl, token, current,
+      setCurrent as Dispatch<SetStateAction<IWSTransaction<ILine>>>, rows)
 
   const submitAdd = (event: any) => {
     event.preventDefault()
@@ -203,8 +208,8 @@ const useTransactionForm = <
    * This guarantees at most one blank line per form.
    */
   const addLine = (line: L, setCurrentFn: Dispatch<SetStateAction<T>>) => {
-    console.log('addLine', line)
-    console.log('currentRef', currentRef.current)
+    // console.log('addLine', line)
+    // console.log('currentRef', currentRef.current)
     setCurrentFn((prevCurrent: T) => {
       if (!prevCurrent) return prevCurrent
 
@@ -368,16 +373,30 @@ const useTransactionForm = <
     setCurrent(record)
   }
 
-  const onRowSelected = (event: RowSelectedEvent) => {
-    if (!event?.data) return
-    const transaction: T = isArrayAndNotEmpty(event.data) ? event.data[0] : event.data
-    const line = transaction?.lines?.length > 0 ? transaction.lines[0] : initialLine
-    setCurrentLine(line)
-    setCurrent(prev =>
-      String(prev?.id) === String(transaction?.id) ? prev : transaction
-    )
-  }
+  const onSelectionChanged = (event: SelectionChangedEvent<T>) => {
+    // Get the data array of all currently selected rows
+    const selectedRows: T [] = event.api.getSelectedRows();
 
+    // Extract all IDs (note conversion to string to handle bigint)
+    const selectedIds = selectedRows.map(row => row.id as bigint);
+
+    console.log('All selected IDs:', selectedIds);
+    setRows(selectedIds)
+
+    // If you still need to update current/currentLine, you can get the "last selected row" from the array
+    if (selectedRows.length > 0) {
+      // Note: The order of getSelectedRows() is not guaranteed to be the order of user clicks
+      // If you need the "last selected row", you need to maintain it yourself (see below)
+      const transaction: T = selectedRows[selectedRows.length - 1];
+      //console.log('lastSelected:', transaction);
+      const line = transaction?.lines?.length > 0 ? transaction.lines[0] : initialLine
+      setCurrentLine(line as L)
+      setCurrent(prev =>
+        String(prev?.id) === String(transaction?.id) ? prev : transaction
+      )
+      // ... subsequent logic
+    }
+  };
   const handleKeyPress = (event: KeyboardEvent) => {
     switch (event.keyCode) {
       case 112: submitEdit(event); return
@@ -478,7 +497,7 @@ const useTransactionForm = <
     initAdd,
     reload,
     submitEdit,
-    onRowSelected,
+    onSelectionChanged,
     onNewLine,
     copyFromTransaction,
     setCopyFromTransaction,

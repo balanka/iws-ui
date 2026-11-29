@@ -77,9 +77,9 @@ const TransactionForm = () => {
   //const [, setPendingModule] = useState<number | null>(null)
 
   const [{
-    language, fmodule, current, setCurrent, initAdd, reload, submitEdit, copyFromTransaction, setCopyFromTransaction,
-    onRowSelected, onNewLine, handleLanguageChange, onDeleteLine, submitCancel, submitPost, copyCall, setGridApi,
-    zIndex, saveProps, isFetching, setIsFetching, gridOptions,
+    language, fmodule, current, setCurrent, initAdd, reload, submitEdit, copyFromTransaction, setCopyFromTransaction
+    , onSelectionChanged, onNewLine, handleLanguageChange, onDeleteLine, submitCancel, submitPost
+    , copyCall, setGridApi, zIndex, saveProps, isFetching, setIsFetching, gridOptions,
   }] = useTransactionForm(current_ ?? initLtr, initialLine, currentLine, setCurrentLine, rowData, setRowData, model)
 
   // ── Modelid constants + contexts ────────────────────────────────────────
@@ -440,7 +440,7 @@ const TransactionForm = () => {
             (t: any) => lineTransactionColumnDefs(t, locale ?? 'fr-GN', currency ?? 'GNF'),
             t
           )}
-          onRowSelected={onRowSelected}
+          onSelectionChanged={onSelectionChanged}
           rowData={rowData}
         />
       </div>

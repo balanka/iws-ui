@@ -2,7 +2,16 @@ import { MASTERFILE, MENU } from './Menu';
 import iwsStore from '../utils/Store.jsx';
 import { formEnum } from '../utils/FormEnum.tsx';
 import { groupBy } from '../utils/Utils';
-import { HttpMethod, ILoggingContext, IProfile, IUser, IUserRight, IWSModel } from '../Models.ts';
+import {
+  HttpMethod,
+  ILoggingContext,
+  IProfile,
+  IUser,
+  IUserRight,
+  IWSModel,
+  ILine,
+  IWSTransaction,
+} from '../Models.ts';
 import { NavigateFunction } from 'react-router-dom';
 import { TFunction } from 'i18next';
 import { Dispatch, SetStateAction } from 'react';
@@ -283,6 +292,39 @@ async function getSingle<T>(ctx: string, token: string): Promise<T|undefined> {
 /**
  * Fetch single record or first item of an array.
  */
+export async function fetchListAndSynchRowData<T extends IWSTransaction<ILine>>(
+  ctx: string,
+  token: string,
+  setCurrent: Dispatch<SetStateAction<T>>,
+  setRowData: Dispatch<SetStateAction<T[]>>
+): Promise<void> {
+  const url = buildUrl(ctx)
+  try {
+    const response = await fetchWithAuth<T>(url, token)
+    if (Array.isArray(response) && response.length > 0) {
+      setCurrent(response[0])
+      iwsStore.put(response[0].modelid, response as IWSModel[])
+      // Sync the updated list to the table's data source
+      setRowData(prev   => {
+        const trans :T = response[0]
+        const rows_ :T[]= prev
+        const idx = rows_.findIndex(r => r.id === trans.id)
+        if (idx < 0) return prev
+        const next = [...prev]
+        next[idx] = response[0]
+        return next
+      })
+    } else {
+      setCurrent(response)
+    }
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+/**
+ * Fetch single record or first item of an array.
+ */
 async function fetchSingle<T>(ctx: string, token: string,
   setCurrent: Dispatch<SetStateAction<T>>
 ): Promise<void> {
@@ -291,6 +333,7 @@ async function fetchSingle<T>(ctx: string, token: string,
     const response = await fetchWithAuth<T>(url, token);
     if (Array.isArray(response) && response.length > 0) {
       setCurrent(response[0]);
+      iwsStore.put(response[0].modelid, response as IWSModel[]);
     } else {
       setCurrent(response);
     }
@@ -571,3 +614,4 @@ export const EditRow = editRow;
 export const COPY = copyRecord;
 export const GET4 = getSingle;
 export const UpdateStore = fetchAndUpdateStore
+

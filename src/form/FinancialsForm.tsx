@@ -79,10 +79,10 @@ const FinancialsForm = () => {
   const [model, setModel] = useState<number>(-1)
 
   const [{
-    language, fmodule, current, setCurrent, initAdd, reload, submitEdit, onRowSelected,
-    onNewLine, copyFromTransaction, setCopyFromTransaction, onDeleteLine, submitCancel,
-    submitPost, copyCall, setGridApi, zIndex, handleLanguageChange, saveProps,
-    isFetching, setIsFetching, gridOptions,
+    language, fmodule, current, setCurrent, initAdd, reload, submitEdit, onSelectionChanged
+    , onNewLine, copyFromTransaction, setCopyFromTransaction, onDeleteLine, submitCancel
+    , submitPost, copyCall, setGridApi, zIndex, handleLanguageChange, saveProps
+    , isFetching, setIsFetching, gridOptions
   }] = useTransactionForm(current_, initialLine, currentLine, setCurrentLine, rowData, setRowData, model)
 
   const [title, setTitle] = useState(`${company} /${t(module_.title)}`)
@@ -183,32 +183,6 @@ const FinancialsForm = () => {
     Get(ctx_copyFrom, token, idx, setCopyFromTransaction)
     void submitQuery(ctx_, numericId)
   }
-  // const handleModuleChange = (selected: any) => {
-  //   const id = selected?.value !== undefined ? String(selected.value) : String(selected)
-  //   const numericId = parseInt(id, 10)
-  //   setModel(numericId)
-  //
-  //   const mx: IFmodule = fmodule.find((m: IFmodule) => String(m.id) === id) ?? initfModule
-  //   const moduleName = mx?.name ?? 'Not found'
-  //   setTitle(`${company}/${moduleName}`)
-  //
-  //   const copyFromIds = (mx?.copyFrom ?? '-1').replace(/\s/g, '').split(',')
-  //
-  //   setCurrent(current_)
-  //   setAccFilter(mx.accFilter?.replace(/\s/g, '').split(','))
-  //   setOAccFilter(mx.oaccFilter?.replace(/\s/g, '').split(','))
-  //
-  //   const ctx_ = `${module_.ctx}/${numericId}/${company}`
-  //   const ctx_copyFrom = `${module_.ctx}/n/${company}/${copyFromIds}`
-  //   const idx = copyFromIds.map((i) => parseInt(i, 10)).reduce((acc, curr) => acc + curr, 0)
-  //   Get(ctx_copyFrom, token, idx, setCopyFromTransaction)
-  //   void submitQuery(ctx_, numericId)
-  //   // const currentx =
-  //   //   rowData?.filter((m) => m.modelid === current_.modelid).length > 0
-  //   //     ? rowData[0]
-  //   //     : current_
-  //   // setCurrent({ ...currentx, modelid: numericId })
-  // }
 
   const onRowSelectedL = (event: RowSelectedEvent) => {
     if (!event?.data) return
@@ -459,7 +433,7 @@ const FinancialsForm = () => {
             (t: any) => LinesFinancialsColumns(t, locale ?? 'fr-GN', currency ?? 'GNF'),
             t
           )}
-          onRowSelected={onRowSelected}
+          onSelectionChanged={onSelectionChanged}
           rowData={rowData}
         />
       </div>

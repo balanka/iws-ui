@@ -154,23 +154,17 @@ export const Main = () => {
       const {subAccounts: _, ...newObj} = d
       return  formatIt( {...newObj})
     })
-
-    //console.log('rowDatav', v)
-    //const getDataPath = useCallback((data: any) => data.account, [])
+  
     return (
     <div style={{...STYLES.inner}}>
       <BalanceSheetHead style={{...STYLES.inner2}}
                         title={title} submitQuery={load} dispatch={dispatch}
                         logout={logout} t={t}
-        //@ts-expect-error -- legacy, see TODO
-                        templateFileName={""}/>
+                       />
       <JournalMainForm current={current} setCurrent={setCurrent} t={t} accData={accData} height={height-5}
         //@ts-expect-error -- legacy, see TODO
                        stylesx={{height: 950, paddingBottom: 5, width: '100%'}} ids={['3310', "1100"]}/>
       <div style={{paddingLeft: 1, paddingRight: 1, paddingTop: 20, height: 600, width: '100%'}}>
-      {/*<div*/}
-      {/*  //@ts-expect-error -- legacy, see TODO*/}
-      {/*  style={{...STYLES.outer, height: 600, width: "100%", paddingTop: 20}}>*/}
         <AgGridReact theme={myTheme}
                      treeData={true}
                       //@ts-expect-error -- legacy, see TODO

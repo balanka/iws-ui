@@ -134,13 +134,7 @@ const JForm = () => {
         , data: rowData.map(toBalance2)
       }
     }
-  // const getSelectedRows = () => {
-  //   if (gridRef.current) {
-  //     const selectedData = gridRef.current.api.getSelectedRows();
-  //     console.log('Button clicked! Selected rows:', selectedData);
-  //     // Process the selected data here, e.g., send it to an API
-  //   }
-  // };
+
     const onSelectionChanged = (event: SelectionChangedEvent) => {
       const selectedData = event.api.getSelectedRows();
       setSelectedRows(selectedData);

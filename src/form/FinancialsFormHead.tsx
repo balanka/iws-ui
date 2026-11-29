@@ -17,6 +17,7 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import DoneAllIcon from '@mui/icons-material/DoneAll';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
 import ArrowCircleDownIcon from '@mui/icons-material/ArrowCircleDown';
 import ArrowCircleUpIcon from '@mui/icons-material/ArrowCircleUp';
@@ -71,6 +72,7 @@ export const FinancialsFormHead = ({
         <ToolbarButton tooltip={t('toolTip.common.save')} onClick={submitEdit} disabled={current?.posted} icon={<SaveIcon fontSize="small" />}  zIndex={zIndex}/>
         <ToolbarButton tooltip={t('toolTip.common.canceln')} onClick={submitCancel} disabled={current?.posted} icon={<CancelIcon fontSize="small" />}  zIndex={zIndex}/>
         <ToolbarButton tooltip={t('toolTip.transaction.post')} onClick={submitPost} disabled={current?.posted} icon={<CheckCircleOutlineIcon fontSize="small" />}  zIndex={zIndex} />
+        <ToolbarButton tooltip={t('toolTip.transaction.postAll')} onClick={submitPost} disabled={current?.posted} icon={<DoneAllIcon fontSize="small" />}  zIndex={zIndex} />
         <ToolbarButton tooltip={t('toolTip.common.print')} onClick={()=>submitPrintPreview(current, getData, fmodule, template2EnumId)} icon={<PrintOutlined fontSize="small" />} disabled={false} zIndex={zIndex}/>
         <ToolbarButton tooltip={t('toolTip.common.print')} onClick={()=>submitPrintPreview(current, getData2, fmodule, template1EnumId)} icon={<LocalPrintshopSharpIcon fontSize="small" />} disabled={false} zIndex={zIndex}/>
         <ToolbarButton tooltip={t('toolTip.common.export')} onClick={() => {

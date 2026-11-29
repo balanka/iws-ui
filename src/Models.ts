@@ -110,6 +110,32 @@ export interface IJournal {
   modelid: number,
 }
 
+export interface IJournal2 {
+  id:bigint,
+  transid:bigint,
+  oid:string,
+  account: string,
+  oaccount: string,
+  transdate: string,
+  postingdate:string,
+  enterdate:string,
+  period: string,
+  amount: string,
+  idebit: string,
+  debit: string,
+  icredit: string,
+  credit: string,
+  bdebit?: string,
+  bcredit?: string,
+  currency: string,
+  side: boolean,
+  text: string,
+  month: string,
+  year: string,
+  company: string,
+  file_content: string,
+  modelid: number,
+}
 export interface InventoryJournal {
     id:bigint,
     contact:string,
@@ -227,6 +253,7 @@ export interface  IWSLine  {
   company: string
   modelid: number,
 }
+export type ILine = ILineTransaction|ILineFinancials
 export interface ILineTransaction extends IWSLine {
   article: string,
   articleName: string,
