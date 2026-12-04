@@ -7,7 +7,7 @@ import IconButton from '@mui/material/IconButton';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import { JournalToolBarProps } from '../Props';
-import {languages} from "./languages.ts";
+import {languages} from "./common/languages.ts";
 
 const ToolbarButton = ({ tooltip, onClick, disabled, icon }: any) => (
   <CTooltip content={tooltip} placement="top">
