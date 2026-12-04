@@ -1,0 +1,35 @@
+/* Force remove padding from CoreUI's main content wrapper */
+.body > .container-fluid,
+.body > .c-wrapper > .c-body .c-main {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Remove gutters from inner grid rows if present */
+.body .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.body .row > * {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.no-gutter-wrapper .container-fluid,
+.no-gutter-wrapper .c-container,
+.no-gutter-wrapper .row,
+.no-gutter-wrapper [class*="col"] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.c-smart-table td[data-field="idebit"],
+.c-smart-table td[data-field="icredit"],
+.c-smart-table td[data-field="debit"],
+.c-smart-table td[data-field="credit"],
+.c-smart-table td[data-field="bdebit"],
+.c-smart-table td[data-field="bcredit"] {
+  text-align: right !important;
+}
