@@ -15,4 +15,6 @@
 .wrapper {
   padding-left: 25px !important;
   padding-right: 5px !important;
+  box-sizing: border-box !important;
 }
+

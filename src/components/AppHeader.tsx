@@ -26,7 +26,7 @@ import {
   cilMoon,
   cilSun,
 } from '@coreui/icons'
-import { languages } from '../form/languages.ts'
+import { languages } from '../form/common/languages.ts'
 import { AppHeaderDropdown } from './header'
 import { useTranslation } from 'react-i18next'
 import IconButton from "@mui/material/IconButton";

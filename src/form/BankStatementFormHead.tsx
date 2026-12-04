@@ -11,7 +11,7 @@ import FilterListIcon from '@mui/icons-material/FilterList'
 import ListIcon from '@mui/icons-material/List'
 import ExitToAppIcon from '@mui/icons-material/ExitToApp'
 import { IoMdMenu } from 'react-icons/io'
-import { languages } from './languages'
+import { languages } from './common/languages.ts'
 
 const Btn = ({ tip, onClick, disabled, icon }: any) => (
   <CTooltip content={tip} placement="top">

@@ -7,7 +7,7 @@ import {ILoggingContext, CompanyType, MenuItem} from '../Models.ts'
 import '../i18n.tsx';
 import useForm from './useForm.ts'
 import {LoginForm} from './LoginForm.tsx'
-import {languages} from './languages.ts'
+import {languages} from './common/languages.ts'
 import {db, DEFAULT_COMPANIES} from '../utils/db.ts'
 
 

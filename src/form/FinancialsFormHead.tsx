@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import { useSelector } from 'react-redux';
 import {CBadge, CFormSelect, CHeaderToggler, CInputGroup} from '@coreui/react-pro';
 import { IoMdMenu } from 'react-icons/io';
-import { languages } from './languages';
+import { languages } from './common/languages.ts';
 
 // Icons
 import KeyboardDoubleArrowUpIcon from '@mui/icons-material/KeyboardDoubleArrowUp';

@@ -19,7 +19,7 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline'
 
-import { languages } from './languages'
+import { languages } from './common/languages.ts'
 import Box from "@mui/material/Box"
 import IconButton from "@mui/material/IconButton"
 
