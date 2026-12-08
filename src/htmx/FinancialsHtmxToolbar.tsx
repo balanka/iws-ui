@@ -1,11 +1,8 @@
 import { useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { CFormSelect, CTooltip } from '@coreui/react-pro'
 import IconButton from '@mui/material/IconButton'
-import { IoMdMenu } from 'react-icons/io'
-
 import KeyboardDoubleArrowUpIcon from '@mui/icons-material/KeyboardDoubleArrowUp'
 import KeyboardDoubleArrowDownIcon from '@mui/icons-material/KeyboardDoubleArrowDown'
 import ListIcon from '@mui/icons-material/List'
@@ -26,6 +23,7 @@ import LocalPrintshopSharpIcon from '@mui/icons-material/LocalPrintshopSharp'
 import { languages } from '../form/common/languages'
 import { IFinancials } from '../Models.ts'
 import { parseExcelToFinancials } from '../utils/FileImport'
+import { useSelection } from './SelectionContext'
 
 export interface FinancialsHtmxToolbarProps {
   /** Route prefix, e.g. "financials". */
@@ -67,10 +65,9 @@ export const FinancialsHtmxToolbar = ({
                                         fileInputProps,
                                       }: FinancialsHtmxToolbarProps) => {
   const { t, i18n } = useTranslation()
-  const dispatch = useDispatch()
   const navigate = useNavigate()
-  const sidebarShow = useSelector((state: any) => state.sidebarShow)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const { selectedIds, clearSelection } = useSelection()
 
   // ── HTMX helpers ───────────────────────────────────────────────────
   const ajax = (
@@ -131,25 +128,24 @@ export const FinancialsHtmxToolbar = ({
   }
 
   /** Post the current record. */
-  const onPost = () => {
-    const id = readHidden('id')
-    if (!id) return
-    ajax(
-      'PUT',
-      `/html/${prefix}/post/${id}/${modelid}/${company}`,
-      `#${formId}`
-    )
+  const onPost = async () => {
+    const idsPart = selectedIds.length > 0 ? selectedIds.join('*') : 'all'
+    await ajax('PUT', `/html/${prefix}/post/${idsPart}/${modelid}/${company}`, `#${formId}`)
+    clearSelection()
   }
+  // const onPost = () => {
+  //   const id = readHidden('id')
+  //   if (!id) return
+  //   ajax(
+  //     'PUT',
+  //     `/html/${prefix}/post/${id}/${modelid}/${company}`,
+  //     `#${formId}`
+  //   )
+  // }
 
   /** Post all rows (currently same endpoint as Post — wire to your
    *  batch endpoint once it exists). */
-  const onPostAll = () => {
-    ajax(
-      'PUT',
-      `/html/${prefix}/post-all/${modelid}/${company}`,
-      `#${formId}`
-    )
-  }
+  const onPostAll = onPost   // "Post all" now means "Post selected or all unposted"
 
   /** Add a line to the active subgrid. Uses the global helper exposed by
    *  htmx-page-scripts.js. */
@@ -178,7 +174,14 @@ export const FinancialsHtmxToolbar = ({
 
   /** Export — call a global helper if you have one, or do nothing. */
   const onExport = () => {
-    ;(window as any).iwsExportForm?.(prefix)
+    if (selectedIds.length === 0) {
+      console.warn('No rows selected')
+      return
+    }
+    window.open(
+      `/html/${prefix}/export?ids=${selectedIds.join(',')}&modelid=${modelid}&company=${company}`,
+      '_blank'
+    )
   }
 
   // ── Excel import ───────────────────────────────────────────────────
@@ -197,22 +200,7 @@ export const FinancialsHtmxToolbar = ({
   // ── Render ─────────────────────────────────────────────────────────
   return (
     <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 2,
-        flexWrap: 'wrap',
-      }}
-    >
-      {/* Sidebar toggle */}
-      <IconButton
-        size="small"
-        sx={{ height: 24, width: 24 }}
-        onClick={() => dispatch({ type: 'set', sidebarShow: !sidebarShow })}
-      >
-        <IoMdMenu size={20} />
-      </IconButton>
-
+      style={{display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap'}}>
       {/* Language selector */}
       <CFormSelect
         style={{ height: 25, width: 100, fontSize: 10 }}
@@ -225,7 +213,18 @@ export const FinancialsHtmxToolbar = ({
           </option>
         ))}
       </CFormSelect>
-
+      {/* count pill */}
+      <span
+        title="Selected rows"
+        style={{
+          fontSize: 11, fontWeight: 600, color: '#1976d2',
+          background: '#e3f2fd', borderRadius: 9,
+          padding: '1px 7px', minWidth: 18, textAlign: 'center',
+          display: selectedIds.length > 0 ? 'inline-block' : 'none',
+        }}>
+         {selectedIds.length}
+       </span>
+      
       {/* Subgrid actions */}
       <ToolbarButton
         tooltip={t('toolTip.transaction.removeLine')}
@@ -314,7 +313,6 @@ export const FinancialsHtmxToolbar = ({
           )
         }
       />
-
       {/* Density */}
       <select
         className="form-select form-select-sm"

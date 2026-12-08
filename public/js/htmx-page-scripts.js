@@ -3,6 +3,23 @@
    Shared event helpers
    HTMX 2.x does not guarantee that e.detail.target is a DOM element.
    ===================================================================== */
+// This allows HTMX-rendered HTML to communicate with React
+window.iwsTriggerSelectAll = function(checkbox) {
+  const table = checkbox.closest('table');
+  const ids = Array.from(table.querySelectorAll('tr[data-row-id]')).map(tr => tr.dataset.rowId);
+  // Tell React which IDs are selected and whether the box is now checked
+  window.dispatchEvent(new CustomEvent('iws-select-all', {
+    detail: { ids, checked: checkbox.checked }
+  }));
+};
+
+window.iwsTriggerSelectRow = function(checkbox) {
+  const id = checkbox.dataset.rowId;
+  window.dispatchEvent(new CustomEvent('iws-select-row', {
+    detail: { id, checked: checkbox.checked }
+  }));
+};
+
 (function () {
   window.iwsEventEl = function (e) {
     var d = e && e.detail;

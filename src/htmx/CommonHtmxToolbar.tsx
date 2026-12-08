@@ -1,5 +1,6 @@
 // CommonHtmxToolbar.tsx
 
+import { useTranslation } from 'react-i18next'
 import { CTooltip } from '@coreui/react-pro'
 import IconButton from '@mui/material/IconButton'
 import AddBoxIcon from '@mui/icons-material/AddBox'
@@ -9,6 +10,9 @@ import FilterListIcon from '@mui/icons-material/FilterList'
 import ListIcon from '@mui/icons-material/List'
 import PrintIcon from '@mui/icons-material/Print'
 import SearchIcon from '@mui/icons-material/Search'
+import ArrowCircleDownIcon from '@mui/icons-material/ArrowCircleDown'
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
+import { useSelection } from './SelectionContext'
 
 interface CommonHtmxToolbarProps {
   /** Route prefix, e.g. "account" or "article". */
@@ -39,29 +43,117 @@ const DensitySelect = () => (
   </select>
 )
 
-
-const ToolbarButton = ({ tooltip, onClick, icon }: any) => (
+const ToolbarButton = ({ tooltip, onClick, icon, disabled }: any) => (
   <CTooltip content={tooltip} placement="top">
-    <IconButton size="small" sx={{ height: 24, width: 24 }} onClick={onClick}>
+    <IconButton
+      size="small"
+      sx={{ height: 24, width: 24 }}
+      onClick={onClick}
+      disabled={disabled}
+    >
       {icon}
     </IconButton>
   </CTooltip>
 )
 
-export const CommonHtmxToolbar = ({ prefix, formId, modelid, company }: CommonHtmxToolbarProps) => {
-  const ajax = (method: string, targetUrl: string, target: string, swap = 'outerHTML') => {
-    window.htmx?.ajax(method, targetUrl, { target, swap })
-  }
+export const CommonHtmxToolbar = ({
+                                    prefix,
+                                    formId,
+                                    modelid,
+                                    company,
+                                  }: CommonHtmxToolbarProps) => {
+  const { t } = useTranslation()
+  const { selectedIds, clearSelection } = useSelection()
+
+  const ajax = (
+    method: string,
+    targetUrl: string,
+    target: string,
+    swap = 'outerHTML'
+  ): Promise<void> =>
+    new Promise((resolve, reject) => {
+      const htmx = window.htmx
+      if (!htmx) return resolve()
+
+      const el = document.querySelector(target)
+      if (!el) return resolve()
+
+      const done = (ev: Event) => {
+        const detail = (ev as CustomEvent).detail
+        cleanup()
+        if (detail?.successful === false) reject(detail)
+        else resolve()
+      }
+      const fail = (ev: Event) => {
+        cleanup()
+        reject((ev as CustomEvent).detail)
+      }
+      const cleanup = () => {
+        el.removeEventListener('htmx:afterRequest', done)
+        el.removeEventListener('htmx:responseError', fail)
+        el.removeEventListener('htmx:sendError', fail)
+      }
+
+      el.addEventListener('htmx:afterRequest', done)
+      el.addEventListener('htmx:responseError', fail)
+      el.addEventListener('htmx:sendError', fail)
+
+      ;(htmx.ajax as any)(method, targetUrl, { target, swap })
+    })
+
   const clickFragmentButton = (id: string) => {
     const el = document.getElementById(id)
     if (el) (el as HTMLElement).click()
   }
 
+  const onPost = async () => {
+    const idsPart = selectedIds.length > 0 ? selectedIds.join('*') : 'all'
+    await ajax(
+      'PUT',
+      `/html/${prefix}/post/${idsPart}/${modelid}/${company}`,
+      `#${formId}`
+    )
+    clearSelection()
+  }
+
+  const onExport = () => {
+    if (selectedIds.length === 0) return
+    window.open(
+      `/html/${prefix}/export?ids=${selectedIds.join(',')}&modelid=${modelid}&company=${company}`,
+      '_blank'
+    )
+  }
+
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+      {/* Selection count badge — visible only when something is selected */}
+      <span
+        title="Selected rows"
+        style={{
+          fontSize: 11,
+          fontWeight: 600,
+          color: '#1976d2',
+          background: '#e3f2fd',
+          borderRadius: 9,
+          padding: '1px 7px',
+          minWidth: 18,
+          textAlign: 'center',
+          display: selectedIds.length > 0 ? 'inline-block' : 'none',
+          userSelect: 'none',
+        }}
+      >
+        {selectedIds.length}
+      </span>
+
       <ToolbarButton
         tooltip="Create"
-        onClick={() => ajax('GET', `/html/${prefix}/new-form/${modelid}/${company}`, `#${formId}`)}
+        onClick={() =>
+          ajax(
+            'GET',
+            `/html/${prefix}/new-form/${modelid}/${company}`,
+            `#${formId}`
+          )
+        }
         icon={<AddBoxIcon fontSize="small" />}
       />
       <ToolbarButton
@@ -71,8 +163,15 @@ export const CommonHtmxToolbar = ({ prefix, formId, modelid, company }: CommonHt
       />
       <ToolbarButton
         tooltip="Save"
-        onClick={() => (document.getElementById(formId) as HTMLFormElement)?.requestSubmit()}
+        onClick={() =>
+          (document.getElementById(formId) as HTMLFormElement)?.requestSubmit()
+        }
         icon={<SaveIcon fontSize="small" />}
+      />
+      <ToolbarButton
+        tooltip={t('toolTip.transaction.post')}
+        onClick={onPost}
+        icon={<CheckCircleOutlineIcon fontSize="small" />}
       />
       <ToolbarButton
         tooltip="Reload"
@@ -93,6 +192,12 @@ export const CommonHtmxToolbar = ({ prefix, formId, modelid, company }: CommonHt
         tooltip="Print"
         onClick={() => (window as any).iwsPrintForm?.(prefix)}
         icon={<PrintIcon fontSize="small" />}
+      />
+      <ToolbarButton
+        tooltip={t('toolTip.common.export')}
+        onClick={onExport}
+        disabled={selectedIds.length === 0}
+        icon={<ArrowCircleDownIcon fontSize="small" />}
       />
       <DensitySelect />
     </div>

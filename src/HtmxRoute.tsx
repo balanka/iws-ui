@@ -15,7 +15,7 @@ interface HtmxRouteOptions {
 export type Route = { path: string, name?: string, element?: () => Promise<any> }
 
 const htmxRoute = (opts: HtmxRouteOptions) => {
-  const { prefix, title, modelid, formId = `${prefix}-form`,  toolbarKind = 'common', routeParams = ['id'], company = '1000' } = opts
+  const { prefix, title, modelid, formId = `${prefix}-form`, toolbarKind = 'common', routeParams = ['id'], company = '1000' } = opts
   const path = `/${prefix}-combined-htmx/:id`
   const name = `${title} (combined, HTMX)`
 
@@ -33,20 +33,30 @@ const htmxRoute = (opts: HtmxRouteOptions) => {
     }))
   }
 }
-export  const htmxRoutes = (): Route[] => [
+
+export const htmxRoutes = (): Route[] => [
   htmxRoute({ prefix: 'transaction', title: 'Transactions', modelid: formEnum.TRANSACTION, toolbarKind: 'financials' }),
   htmxRoute({ prefix: 'financials', title: 'Financials', modelid: formEnum.FINANCIALS, toolbarKind: 'financials' }),
-  //htmxRoute({ prefix: 'masterfile', title: 'Masterfile', modelid: 0, component: 'legacy' }),
+
+  // 👇 Masterfile pages: Fixed 'qtty' to 'qty' and added formId
+  htmxRoute({ prefix: 'qty', title: 'Quantity Unit', modelid: formEnum.QUANTITYUNIT, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'bank', title: 'Bank', modelid: formEnum.BANK, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'currency', title: 'Currency', modelid: formEnum.CURRENCY, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'cc', title: 'Cost center', modelid: formEnum.COSTCENTER, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'accountClass', title: 'Account class', modelid: formEnum.ACCOUNT_CLASS, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'accountGroup', title: 'Account group', modelid: formEnum.ACCOUNT_GROUP, formId: 'masterfile-form' }),
+
   htmxRoute({ prefix: 'article', title: 'Article', modelid: formEnum.ARTICLE }),
   htmxRoute({ prefix: 'asset', title: 'Asset', modelid: formEnum.ASSET }),
   htmxRoute({ prefix: 'account', title: 'Account', modelid: formEnum.ACCOUNT }),
   htmxRoute({ prefix: 'customer', title: 'Customer', modelid: formEnum.CUSTOMER }),
   htmxRoute({ prefix: 'employee', title: 'Employee', modelid: formEnum.EMPLOYEE }),
   htmxRoute({ prefix: 'supplier', title: 'Supplier', modelid: formEnum.SUPPLIER }),
+  htmxRoute({ prefix: 'contact', title: 'Contact', modelid: formEnum.CONTACT }),
+  htmxRoute({ prefix: 'fmodule', title: 'FModule', modelid: formEnum.FMODULE }),
   htmxRoute({ prefix: 'vat', title: 'Vat', modelid: formEnum.VAT }),
   htmxRoute({ prefix: 'company', title: 'Company', modelid: formEnum.COMPANY }),
   htmxRoute({ prefix: 'permission', title: 'Permission', modelid: formEnum.PERMISSION }),
   htmxRoute({ prefix: 'store', title: 'Store', modelid: formEnum.STORE }),
   htmxRoute({ prefix: 'user', title: 'User', modelid: formEnum.USER }),
 ]
-
