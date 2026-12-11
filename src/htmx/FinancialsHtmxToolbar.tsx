@@ -196,11 +196,11 @@ export const FinancialsHtmxToolbar = ({
     },
     [fileInputProps]
   )
-
+//style={{ , "box-sizing": 'border-box'}}
+ // style={{display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap',  width: '100%'}}>
   // ── Render ─────────────────────────────────────────────────────────
   return (
-    <div
-      style={{display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap'}}>
+    <div>
       {/* Language selector */}
       <CFormSelect
         style={{ height: 25, width: 100, fontSize: 10 }}
@@ -224,7 +224,7 @@ export const FinancialsHtmxToolbar = ({
         }}>
          {selectedIds.length}
        </span>
-      
+
       {/* Subgrid actions */}
       <ToolbarButton
         tooltip={t('toolTip.transaction.removeLine')}
@@ -346,6 +346,7 @@ export const FinancialsHtmxToolbar = ({
         onChange={onImport}
         accept=".xlsx,.xls,.csv"
       />
+
     </div>
   )
 }

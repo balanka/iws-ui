@@ -26,7 +26,14 @@
 <!-- HTMX first, then page scripts. Both plain (not module) so globals work. -->
 <script src="https://unpkg.com/htmx.org@2.0.4"></script>
 <script src="/js/htmx-page-scripts.js"></script>
-
+<script>
+  // 1. The JavaScript Function
+  function toggleColumn(colKey, isVisible) {
+    document.querySelectorAll(`[data-col-key="${colKey}"]`).forEach(el => {
+      el.style.display = isVisible ? '' : 'none';
+    });
+  }
+</script>
 <!-- React app last so it can see htmx + page scripts already available -->
 <script type="module" src="/src/index.tsx"></script>
 </body>

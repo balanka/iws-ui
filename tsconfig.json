@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "rootDir": "./src",
-    "target": "ES2020",
+    "target": "ES2024",
     "useDefineForClassFields": true,
     "module": "ESNext",
     "lib": ["ES2020", "es2021", "es2022", "es2023", "es2024", "esnext", "DOM", "DOM.Iterable"],

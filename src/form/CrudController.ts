@@ -49,14 +49,14 @@ async function apiFetch<T>(url: string, method: HttpMethod, token?: string, body
     'Content-Type': 'application/json',
   };
   if (token) headers.Authorization = `Bearer ${token}`;
-
+  console.log(`Bearer ${token}`);
   try {
     const response = await fetch(url, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
     });
-
+    console.log(`apiFetch Response ${response}`);
     let data: T;
     const contentType = response.headers.get('content-type');
     if (contentType && contentType.includes('application/json')) {
