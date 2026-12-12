@@ -216,7 +216,7 @@ const CombinedPageMount = ({
             key={url}
             id={mountId}
             hx-get={url}
-            hx-trigger="load"
+            hx-trigger="load, reload-language from:body"
             hx-swap="innerHTML"
             hx-target="this"
           >

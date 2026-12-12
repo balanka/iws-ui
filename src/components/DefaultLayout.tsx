@@ -5,7 +5,7 @@ const DefaultLayout = () => {
       <AppSidebar />
       <div className="wrapper d-flex flex-column min-vh-100">
         {/*<AppHeader />*/}
-        <div className="body flex-grow-0">
+        <div className="body grow-0">
           <AppContent />
         </div>
         <AppFooter />

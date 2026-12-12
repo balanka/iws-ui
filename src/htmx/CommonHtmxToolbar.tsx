@@ -1,7 +1,7 @@
 // CommonHtmxToolbar.tsx
 
 import { useTranslation } from 'react-i18next'
-import { CTooltip } from '@coreui/react-pro'
+import {CFormSelect, CTooltip} from '@coreui/react-pro'
 import IconButton from '@mui/material/IconButton'
 import AddBoxIcon from '@mui/icons-material/AddBox'
 import SaveIcon from '@mui/icons-material/Save'
@@ -13,6 +13,7 @@ import SearchIcon from '@mui/icons-material/Search'
 import ArrowCircleDownIcon from '@mui/icons-material/ArrowCircleDown'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 import { useSelection } from './SelectionContext'
+import {languages} from "../form/common/languages.ts";
 
 interface CommonHtmxToolbarProps {
   /** Route prefix, e.g. "account" or "article". */
@@ -62,7 +63,7 @@ export const CommonHtmxToolbar = ({
                                     modelid,
                                     company,
                                   }: CommonHtmxToolbarProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { selectedIds, clearSelection } = useSelection()
 
   const ajax = (
@@ -127,6 +128,28 @@ export const CommonHtmxToolbar = ({
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
       {/* Selection count badge — visible only when something is selected */}
+      {/* Language selector */}
+      <CFormSelect
+        style={{ height: 25, width: 100, fontSize: 10 }}
+        value={i18n.language}
+        onChange={(e) => {
+          const lang = e.target.value;
+          i18n.changeLanguage(lang)
+          document.cookie = `locale=${lang}; path=/; max-age=31536000`; // Set cookie for Scala backend
+          // Safely access HTMX from the window object and trigger the event on the body
+          const htmx = (window as any).htmx;
+          if (htmx) {
+            htmx.trigger(document.body, 'reload-language');
+          }
+        }
+        }
+      >
+        {languages.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.name}
+          </option>
+        ))}
+      </CFormSelect>
       <span
         title="Selected rows"
         style={{

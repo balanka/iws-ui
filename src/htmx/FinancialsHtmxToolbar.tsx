@@ -79,6 +79,20 @@ export const FinancialsHtmxToolbar = ({
     window.htmx?.ajax(method, targetUrl, { target, swap })
   }
 
+
+  const handleLanguageChange = (lang: string) => {
+    // 1. Update React's UI instantly
+    i18n.changeLanguage(lang)
+
+    // 2. Set the cookie so the Scala backend uses the correct language dictionary
+    document.cookie = `locale=${lang}; path=/; max-age=31536000; SameSite=Lax`
+
+    // 3. Tell HTMX to reload the fragment
+    const htmx = (window as any).htmx
+    if (htmx) {
+      htmx.trigger(document.body, 'reload-language')
+    }
+  }
   const clickFragmentButton = (id: string) => {
     const el = document.getElementById(id)
     if (el) (el as HTMLElement).click()
@@ -133,15 +147,7 @@ export const FinancialsHtmxToolbar = ({
     await ajax('PUT', `/html/${prefix}/post/${idsPart}/${modelid}/${company}`, `#${formId}`)
     clearSelection()
   }
-  // const onPost = () => {
-  //   const id = readHidden('id')
-  //   if (!id) return
-  //   ajax(
-  //     'PUT',
-  //     `/html/${prefix}/post/${id}/${modelid}/${company}`,
-  //     `#${formId}`
-  //   )
-  // }
+
 
   /** Post all rows (currently same endpoint as Post — wire to your
    *  batch endpoint once it exists). */
@@ -198,14 +204,15 @@ export const FinancialsHtmxToolbar = ({
   )
 //style={{ , "box-sizing": 'border-box'}}
  // style={{display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap',  width: '100%'}}>
+
   // ── Render ─────────────────────────────────────────────────────────
   return (
-    <div>
+    <div style={{display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap'}}>
       {/* Language selector */}
       <CFormSelect
         style={{ height: 25, width: 100, fontSize: 10 }}
         value={i18n.language}
-        onChange={(e) => i18n.changeLanguage(e.target.value)}
+        onChange={(e) => handleLanguageChange(e.target.value)}
       >
         {languages.map((item) => (
           <option key={item.id} value={item.id}>
