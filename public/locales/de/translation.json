@@ -111,6 +111,8 @@
     "taxCode":"Steuernummer",
     "vatCode": "Mwst.",
     "vat": "Mwst.",
+    "cc": "Kostenstelle",
+    "qty": "Mengeneinheit",
     "general": "Allg. Info",
     "address": "Addresse",
     "accounts": "Konten",
@@ -171,9 +173,6 @@
     "icredit"       : "AB Haben",
     "credit"        : "Haben",
     "balancesheet": "Bilanz?"
-  },
-  "bank": {
-    "title":      "Bank"
   },
   "bankstatement": {
     "title":      "Bankauszug",
@@ -250,7 +249,7 @@
        "percentage": "Prozentsatz"
     }
   },
-  "article": {
+  "article1": {
     "title": "Artikel",
     "price": "Preis",
     "sprice": "Verkaufspreis",
@@ -495,10 +494,21 @@
     "createPayrollTransaction": "Gehaltsliste generieren",
     "createDepreciationTransaction": "Abschreibungsbelege generieren"
   },
-  "accountClass": {
+  "article": "Artikel",
+  "currency": "Währung",
+  "cc": "Kostenstelle",
+  "units": "Mengeneinheit",
+  "bank": "Bank",
+  "accountGroup": "Kontengruppen",
+  "accountClass": "Kontenklassen",
+
+  "bank1": {
+    "title":      "Bank"
+  },
+  "accountClass1": {
     "title":      "Kontenklassen"
   },
-  "accountGroup": {
+  "accountGroup1": {
     "title":      "Kontengruppen"
   },
   "quantityUnit": {

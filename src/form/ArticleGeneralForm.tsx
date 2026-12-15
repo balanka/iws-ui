@@ -85,7 +85,7 @@ export const ArticleGeneralForm = ({
 
       {/* Row 3: Quantity Unit + Posting Date */}
       <CInputGroup style={{ height }}>
-        <CCol sm="2"><Label>{t('article.quantityUnit')}</Label></CCol>
+        <CCol sm="2"><Label>{t('article1.quantityUnit')}</Label></CCol>
         <CCol sm="4">
           <FormMasterfileXComboBox
             fieldName="quantityUnit"
@@ -114,7 +114,7 @@ export const ArticleGeneralForm = ({
 
       {/* Row 4: Pack Unit + Purchase Price */}
       <CInputGroup style={{ height }}>
-        <CCol sm="2"><Label>{t('article.packUnit')}</Label></CCol>
+        <CCol sm="2"><Label>{t('article1.packUnit')}</Label></CCol>
         <CCol sm="4">
           <FormMasterfileXComboBox
             fieldName="packUnit"
@@ -128,11 +128,11 @@ export const ArticleGeneralForm = ({
             fontSize={12}
           />
         </CCol>
-        <CCol sm="2" style={{ paddingLeft: 10 }}><Label>{t('article.pprice')}</Label></CCol>
+        <CCol sm="2" style={{ paddingLeft: 10 }}><Label>{t('article1.pprice')}</Label></CCol>
         <CCol sm="3">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingLeft: 40}}>
             <AmountField
-              id="article.pprice"
+              id="article1.pprice"
               amount={current?.pprice??0.0}
               locale={locale}
               currency={currency}
@@ -146,7 +146,7 @@ export const ArticleGeneralForm = ({
 
       {/* Row 5: Group + Sales Price */}
       <CInputGroup style={{ height }}>
-        <CCol sm="2"><Label>{t('article.group')}</Label></CCol>
+        <CCol sm="2"><Label>{t('article1.group')}</Label></CCol>
         <CCol sm="4">
           <FormMasterfileXComboBox
             fieldName="parent"
@@ -160,11 +160,11 @@ export const ArticleGeneralForm = ({
             fontSize={12}
           />
         </CCol>
-        <CCol sm="2" style={{ paddingLeft: 10 }}><Label>{t('article.sprice')}</Label></CCol>
+        <CCol sm="2" style={{ paddingLeft: 10 }}><Label>{t('article1.sprice')}</Label></CCol>
         <CCol sm="3">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingLeft: 40}}>
             <AmountField
-              id="article.sprice"
+              id="article1.sprice"
               amount={current?.sprice??0.0}
               locale={locale}
               currency={currency}
@@ -192,11 +192,11 @@ export const ArticleGeneralForm = ({
             fontSize={12}
           />
         </CCol>
-        <CCol sm="2" style={{ paddingLeft: 10 }}><Label>{t('article.avgPrice')}</Label></CCol>
+        <CCol sm="2" style={{ paddingLeft: 10 }}><Label>{t('article1.avgPrice')}</Label></CCol>
         <CCol sm="3">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingLeft: 40 }}>
             <AmountField
-              id="article.avgPrice"
+              id="article1.avgPrice"
               amount={current.avgPrice ?? 0}
               locale={locale}
               currency={currency}
@@ -208,7 +208,7 @@ export const ArticleGeneralForm = ({
       </CInputGroup>
       {/* Row 7: stocked (Full Width) */}
       <CInputGroup style={{ height: 'auto', minHeight: height }}>
-        <CCol md="2"><Label>{t('article.stocked')}</Label></CCol>
+        <CCol md="2"><Label>{t('article1.stocked')}</Label></CCol>
         <CCol xs="10" md="10">
           <BooleanField
             fieldName="stocked"

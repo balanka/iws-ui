@@ -110,6 +110,8 @@
     "paymentClearingAcc":"Payment cl Acc.",
     "settlementClearingAcc": "Settlement cl. Acc.",
     "taxCode":"Tax code",
+    "cc": "Cost center",
+    "qty": "Quantity unit",
     "vatCode": "VAT",
     "vat": "VAT",
     "general": "General info",
@@ -175,15 +177,7 @@
     "balancesheet": "Balance sheet?",
     "company":      "Company"
   },
-  "bank": {
-    "title":      "Bank",
-    "name":       "Name",
-    "description": "Description",
-    "enterdate"  : "Created",
-    "postingdate": "Posted",
-    "changedate": "Modified",
-    "company":      "Company"
-  },
+
   "bankstatement": {
     "title":      "Bank statement",
     "depositor":  "Depositor",
@@ -276,7 +270,7 @@
       "percentage": "Percentage"
     }
   },
-  "article": {
+  "article1": {
     "title": "Article",
     "price": "Price",
     "sprice": "Sales price",
@@ -518,10 +512,20 @@
     "createPayrollTransaction": "Generate payroll transaction",
     "createDepreciationTransaction": "Generate depr. transaction"
   },
-  "accountClass": {
+  "article": "Article",
+  "currency": "Currency",
+  "cc": "Cost center",
+  "units": "Quantity unit",
+  "bank": "Bank",
+  "accountGroup": "Account group",
+  "accountClass": "Account class",
+  "bank1": {
+    "title":      "Bank"
+  },
+  "accountClass1": {
     "title":      "Account class"
   },
-  "accountGroup": {
+  "accountGroup1": {
     "title":      "Account group"
   },
   "quantityUnit": {

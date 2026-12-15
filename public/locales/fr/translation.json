@@ -112,6 +112,8 @@
     "settlementClearingAcc": "Cpte reg. reglement",
     "taxCode":"NºImpots",
     "vatCode": "Code TVA",
+    "cc": "Centre de coût",
+    "qty": "Unité",
     "vat": "TVA",
     "general": "Inf. générale",
     "address": "Adresse",
@@ -172,12 +174,6 @@
     "icredit"       : "Crédit it.",
     "credit"        : "Crédit",
     "balancesheet": "Bilan"
-  },
-  "bank": {
-    "title":      "Banque",
-    "id":         "Nº",
-    "name":       "Nom",
-    "description": "Description"
   },
   "bankstatement": {
     "title":      "Relevé bancaire",
@@ -267,7 +263,7 @@
       "percentage": "Pourcentage"
     }
   },
-  "article": {
+  "article1": {
     "title": "Article",
     "price": "Prix",
     "sprice": "Prix de vente",
@@ -506,11 +502,22 @@
     "createDepreciationTransaction": "Générer les journaux  amort."
 
   },
-  "accountClass": {
-    "title":"Classe"
+  "article": "Article",
+  "currency": "Monaie",
+  "cc": "Centre de coût",
+  "units": "Unité de mesure",
+  "bank": "Banque",
+  "accountGroup": "Groupe",
+  "accountClass": "Classe",
+
+  "bank1": {
+    "title":      "Banque"
   },
-  "accountGroup": {
-    "title": "Groupe"
+  "accountClass1": {
+    "title":      "Classe"
+  },
+  "accountGroup1": {
+    "title":      "Groupe"
   },
   "quantityUnit": {
     "title": "Unité de mesure"

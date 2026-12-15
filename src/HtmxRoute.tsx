@@ -43,7 +43,8 @@ export const htmxRoutes = (): Route[] => [
   htmxRoute({ prefix: 'bank', title: 'bank', modelid: formEnum.BANK, formId: 'masterfile-form' }),
   htmxRoute({ prefix: 'currency', title: 'currency', modelid: formEnum.CURRENCY, formId: 'masterfile-form' }),
   htmxRoute({ prefix: 'cc', title: 'cc', modelid: formEnum.COSTCENTER, formId: 'masterfile-form' }),
-  //htmxRoute({ prefix: 'cc', title: 'Cost center', modelid: formEnum.COSTCENTER, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'app', title: 'Appartment', modelid: formEnum.APARTMENT, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'room', title: 'Room', modelid: formEnum.ROOM, formId: 'masterfile-form' }),
   htmxRoute({ prefix: 'accountClass', title: 'Account class', modelid: formEnum.ACCOUNT_CLASS, formId: 'masterfile-form' }),
   htmxRoute({ prefix: 'accountGroup', title: 'Account group', modelid: formEnum.ACCOUNT_GROUP, formId: 'masterfile-form' }),
 
