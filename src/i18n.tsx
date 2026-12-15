@@ -27,7 +27,9 @@ i18n
       caches: ['cookie'],
       cookieOptions: { path: '/', sameSite: 'lax' }
     }
-  })
+  }).then(() => {
+  ;(window as any).i18n = i18n   // ← expose for debugging
+})
 
 export default i18n
 

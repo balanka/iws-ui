@@ -39,10 +39,11 @@ export const htmxRoutes = (): Route[] => [
   htmxRoute({ prefix: 'financials', title: 'Financials', modelid: formEnum.FINANCIALS, toolbarKind: 'financials' }),
 
   // 👇 Masterfile pages: Fixed 'qtty' to 'qty' and added formId
-  htmxRoute({ prefix: 'qty', title: 'Quantity Unit', modelid: formEnum.QUANTITYUNIT, formId: 'masterfile-form' }),
-  htmxRoute({ prefix: 'bank', title: 'Bank', modelid: formEnum.BANK, formId: 'masterfile-form' }),
-  htmxRoute({ prefix: 'currency', title: 'Currency', modelid: formEnum.CURRENCY, formId: 'masterfile-form' }),
-  htmxRoute({ prefix: 'cc', title: 'Cost center', modelid: formEnum.COSTCENTER, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'units', title: 'units', modelid: formEnum.QUANTITYUNIT, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'bank', title: 'bank', modelid: formEnum.BANK, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'currency', title: 'currency', modelid: formEnum.CURRENCY, formId: 'masterfile-form' }),
+  htmxRoute({ prefix: 'cc', title: 'cc', modelid: formEnum.COSTCENTER, formId: 'masterfile-form' }),
+  //htmxRoute({ prefix: 'cc', title: 'Cost center', modelid: formEnum.COSTCENTER, formId: 'masterfile-form' }),
   htmxRoute({ prefix: 'accountClass', title: 'Account class', modelid: formEnum.ACCOUNT_CLASS, formId: 'masterfile-form' }),
   htmxRoute({ prefix: 'accountGroup', title: 'Account group', modelid: formEnum.ACCOUNT_GROUP, formId: 'masterfile-form' }),
 

@@ -12,6 +12,7 @@ import { CHeaderToggler, CSpinner } from '@coreui/react-pro'
 import { IoMdMenu } from 'react-icons/io'
 import { CardShell } from './CardShell'
 import { SelectionProvider } from './SelectionContext'
+import {useTranslation} from "react-i18next";
 
 interface CombinedPageMountProps {
   prefix: string
@@ -34,6 +35,7 @@ const CombinedPageMount = ({
                              headerStyle,
                              defaultCompany = '1000',
                            }: CombinedPageMountProps) => {
+  const { t } = useTranslation()
   const params = useParams<Record<string, string>>()
   const dispatch = useDispatch()
   const sidebarShow = useSelector((state: any) => state.sidebarShow)
@@ -196,7 +198,7 @@ const CombinedPageMount = ({
       <CHeaderToggler onClick={() => dispatch({ type: 'set', sidebarShow: !sidebarShow })}>
         <IoMdMenu size={20} />
       </CHeaderToggler>
-      <strong id={cardTitleId}>{title}</strong>
+      <strong id={cardTitleId}>{t(title, title)}</strong>
     </>
   )
 
