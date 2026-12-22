@@ -12,7 +12,8 @@ import { CHeaderToggler, CSpinner } from '@coreui/react-pro'
 import { IoMdMenu } from 'react-icons/io'
 import { CardShell } from './CardShell'
 import { SelectionProvider } from './SelectionContext'
-import {useTranslation} from "react-i18next";
+import { useTranslation } from 'react-i18next'
+import { initTomSelect } from './tomSelect'
 
 interface CombinedPageMountProps {
   prefix: string
@@ -24,6 +25,7 @@ interface CombinedPageMountProps {
   headerStyle?: CSSProperties
   defaultCompany?: string
 }
+
 
 const CombinedPageMount = ({
                              prefix,
@@ -78,14 +80,44 @@ const CombinedPageMount = ({
     )
   }, [])
 
-  // ── HTMX Initialization ──────────────────────────────────────────────────
+  // ── HTMX Initialization — initial fragment + every swap ──────────────────
+  //  * Dedicated effect — depends ONLY on url/mountId — NOT on selectedIds.
+  //  * Triggers for initTomSelect:
+  //      - once on mount, after htmx.process(root) for the initial fragment
+  //      - after every HTMX swap — via `htmx:afterSwap` / `htmx:afterSettle`
+  //        on document.body (HTMX fires these AFTER the swap AND after
+  //        HTMX's own htmx.process — the new <select>s are in the DOM).
+  //  * NO MutationObserver here — Tom Select's own DOM insertions (the
+  //    .ts-wrapper / .ts-control) would re-trigger initTomSelect → destroy →
+  //    recreate in a tight loop — the control would be locked and a click
+  //    would never open the dropdown.
   useEffect(() => {
     if (!window.htmx) return
     const root = document.getElementById(mountId)
-    if (root) window.htmx.process(root)
+    if (!root) return
+
+    // 1. Initial fragment
+    window.htmx.process(root)
+    initTomSelect(root)
+
+    // 2. After every HTMX swap / settle — HTMX's own events
+    const reinit = () => {
+      const r = document.getElementById(mountId)
+      if (r) initTomSelect(r)
+    }
+    document.body.addEventListener('htmx:afterSwap', reinit)
+    document.body.addEventListener('htmx:afterSettle', reinit)
+
+    return () => {
+      document.body.removeEventListener('htmx:afterSwap', reinit)
+      document.body.removeEventListener('htmx:afterSettle', reinit)
+    }
   }, [url, mountId])
 
   // ── Bulletproof Sync & Direct Listeners ──────────────────────────────────
+  //  Selection sync + click handlers — these depend on selectedIds and
+  //  re-attach on selection changes. initTomSelect is NOT here — it lives
+  //  in the dedicated effect above.
   useEffect(() => {
     const root = document.getElementById(mountId)
     if (!root) return
@@ -173,9 +205,9 @@ const CombinedPageMount = ({
     root.addEventListener('click', handleHeaderClick, false)
     root.addEventListener('click', handleRowClick, false)
 
-    // 5. Re-attach on HTMX swaps
+    // 5. Re-attach selection listeners on HTMX swaps
+    //    (initTomSelect is NOT here — see the dedicated effect above.)
     const observer = new MutationObserver(() => {
-      // Wrap in rAF so HTMX finishes its internal processing first
       requestAnimationFrame(() => {
         syncUI()
         attachListeners()
